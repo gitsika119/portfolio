@@ -189,6 +189,15 @@
     window.location.href = "https://gitsika119.github.io/devlogs/";
   }, 950); 
 }
+// === COLD REBOOT ENGINE: Wipes old animation state on back-button/page load ===
+window.addEventListener('pageshow', (event) => {
+  const shifter = document.getElementById('persona-ripple-shifter');
+  
+  if (shifter) {
+    // Forcefully remove the active class so the waves slide back down instantly
+    shifter.classList.remove('active');
+  }
+});
 </script>
 </body>
 </html>
