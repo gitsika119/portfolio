@@ -97,24 +97,25 @@ body {
   transform: translateX(-50%) scale(1.05);
 }
 
-/* Default (Full Screen) */
+/* Default (Full Screen) - FIXED HOVER PROPERTIES AND OPTIMIZED DESKTOP SCALE BASELINE */
 img.vsco-btn {
-  position: absolute;
-  bottom: 50px;
-  left: 52%;
-  transform: translateX(-50%);
-  width: 140px;              
+  position: relative;          
+  display: block;
+  margin: 15px auto 0 auto;    
+  width: 100%;              
+  max-width: 250px;            /* Increased baseline width to counter cursor margins */
   height: auto;              
   cursor: pointer;
   z-index: 10;
-  transition: transform 0.2s ease;
+  transform: scale(1);         /* Explicit baseline layer for transition engines */
+  transition: transform 0.2s ease-in-out;
   background: none;
   border: none;
   filter: drop-shadow(0 0 0 transparent);
 }
 
-.vsco-btn:hover {
-  transform: translateX(-50%) scale(1.05);
+img.vsco-btn:hover {
+  transform: scale(1.08) !important; /* Re-enabled high-priority interactive hover scale */
 }
 
 
@@ -276,14 +277,26 @@ img.vsco-btn {
     margin-top: 10px;
   }
 
-  .resume-btn, .vsco-btn {
+  .resume-btn {
     position: static;
     transform: none;
     margin-top: 10px;
   }
+  
+  /* FIXED RESPONSIVE CONTAINER BOX AND OVERLAPPING TRANSFORMS FOR SLIDEOUT SIZES */
+  img.vsco-btn {
+    position: static !important;
+    margin: 10px auto 0 auto !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 210px !important;  /* Bumped sizing significantly up so it doesn't compress down */
+    height: auto !important;
+    transform: scale(1) !important;
+    transition: transform 0.2s ease-in-out !important;
+  }
 
-  .vsco-btn {
-    width: 90px;
+  img.vsco-btn:hover {
+    transform: scale(1.08) !important; /* Forces layout scaling to deploy over mobile specificity overrides */
   }
 
   .timeline {
@@ -343,8 +356,13 @@ img.vsco-btn {
     width: 70px;
   }
 
-  .vsco-btn {
-    width: 60px;
+  /* ENSURES VISUAL COMPONENT REMAINS PROPORTIONAL ON EXTRA SMALL SCREENS WITH ACTIVE INTERACTIVE STATES */
+  img.vsco-btn {
+    max-width: 180px !important;  
+  }
+  
+  img.vsco-btn:hover {
+    transform: scale(1.08) !important;
   }
 
   .resume-btn {
@@ -357,6 +375,7 @@ img.vsco-btn {
     height: 30px;
   }
 }
+
 /* === Hamburger Button === */
 .hamburger {
   display: none;
@@ -375,11 +394,11 @@ img.vsco-btn {
 
 @media (max-width: 992px) {
   .sidebar-box img.card-img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-}
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+  }
 
   .hamburger {
     display: block;
@@ -444,125 +463,124 @@ img.vsco-btn {
   .tab-button {
     width: 90px;
   }
+  
   /* === Overlay Behind Sidebar === */
-.overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  height: 100vh;
-  width: 100vw;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 1000;
+  .overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
+  }
+
+  .sidebar.open + .overlay {
+    display: block;
+  }
+  
+  .resume-btn {
+    position: static !important;  
+    transform: none !important; 
+    margin-top: 10px;              
+    display: block;
+    width: fit-content;
+    align-self: center;
+  }
+  
+  /* MOBILE SLIDEOUT CONFIGURATION BLOCK SHIFTS */
+  img.vsco-btn {
+    position: static !important;  
+    transform: scale(1) !important; 
+    margin: 15px auto 0 auto !important;              
+    display: block !important;
+    width: 100% !important;
+    max-width: 230px !important;  /* Kept full scale integrity inside mobile slide panel */
+    height: auto !important;
+  }
+
+  img.vsco-btn:hover {
+    transform: scale(1.08) !important;
+  }
+  
+  .sidebar-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .socials {
+    display: flex;
+    flex-direction: row;  
+    justify-content: center;
+    gap: 15px;             
+    margin-top: 10px;
+    margin-right: 0;
+  }
+  
+  .socials img {
+    width: 40px;           
+    height: 40px;          
+    transition: transform 0.2s ease;
+  }
+  
+  .sidebar-box {
+    position: relative; 
+    max-width: 280px;  
+    margin: 10px auto;
+  }
+
+  .resume-btn {
+    position: absolute !important; 
+    bottom: 18px;                
+    left: 25%;                   
+    transform: translateX(-50%);
+    background: rgba(50, 50, 50, 0.85);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    z-index: 10;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    display: block;
+    width: fit-content;
+    text-align: center;
+  }
+
+  .resume-btn:hover {
+    background-color: black;
+    transform: translateX(-50%) scale(1.05);
+  }
 }
 
-.sidebar.open + .overlay {
-  display: block;
-}
-.resume-btn, .vsco-btn {
-  position: static !important;  
-  transform: none !important; 
-  margin-top: 10px;              
-  display: block;
-  width: fit-content;
-  align-self: center;
-}
-.sidebar-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.socials {
-  display: flex;
-  flex-direction: row;  
-  justify-content: center;
-  gap: 15px;             
-  margin-top: 10px;
-  margin-right: 0;
-}
-.socials img {
-  width: 40px;           
-  height: 40px;          
-  transition: transform 0.2s ease;
-}
-.sidebar-box {
-  position: relative; 
-  max-width: 280px;  
-  margin: 10px auto;
-}
-
-.resume-btn, .vsco-btn {
-  position: absolute !important; 
-  bottom: 18px;                
-  left: 25%;                   
-  transform: translateX(-50%);
-  background: rgba(50, 50, 50, 0.85);
-  color: white;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 0.85rem;
-  z-index: 10;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-  display: block;
-  width: fit-content;
-  text-align: center;
-}
-
-.resume-btn:hover {
-  background-color: black;
-  transform: translateX(-50%) scale(1.05);
-}
-
-img.vsco-btn {
-  position: absolute !important;
-  bottom: 60px;     
-  left: 21%;        
-  transform: translateX(-50%);
-  width: 154px;
-  height: 105px;
-  height: auto;
-  cursor: pointer;
-  z-index: 10;
-  transition: transform 0.2s ease;
-  filter: drop-shadow(0 0 0 transparent);
-  background: none;
-  border: none;
-}
-
-img.vsco-btn:hover {
-  transform: translateX(-50%) scale(1.05);
-  filter: brightness(1.1); 
-}
-}
-
-
+/* TABLET AND LAPTOP FORMAT ADAPTATIONS */
 @media (max-width: 1024px) {
-  .vsco-btn {
-    width: 100px;
-    height: 82px;
+  img.vsco-btn {
+    max-width: 220px !important;
+  }
+  img.vsco-btn:hover {
+    transform: scale(1.08) !important;
   }
 }
 
 @media (max-width: 768px) {
-  .vsco-btn {
-    width: 90px;
-    height: 62px;
+  img.vsco-btn {
+    max-width: 200px !important;
   }
-}
-
-@media (max-width: 600px) {
-  .vsco-btn {
-    width: 60px;
-    height: 42px;
+  img.vsco-btn:hover {
+    transform: scale(1.08) !important;
   }
 }
 
 @media (max-width: 400px) {
-  .vsco-btn {
-    width: 50px;
-    height: 35px;
+  img.vsco-btn {
+    max-width: 160px !important;
+  }
+  img.vsco-btn:hover {
+    transform: scale(1.08) !important;
   }
 }
