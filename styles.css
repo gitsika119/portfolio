@@ -97,17 +97,17 @@ body {
   transform: translateX(-50%) scale(1.05);
 }
 
-/* Default (Full Screen) - FIXED HOVER PROPERTIES AND OPTIMIZED DESKTOP SCALE BASELINE */
+/* Default (Full Screen) Hover Engine */
 img.vsco-btn {
   position: relative;          
   display: block;
   margin: 15px auto 0 auto;    
   width: 100%;              
-  max-width: 250px;            /* Increased baseline width to counter cursor margins */
+  max-width: 250px;            
   height: auto;              
   cursor: pointer;
   z-index: 10;
-  transform: scale(1);         /* Explicit baseline layer for transition engines */
+  transform: scale(1);         
   transition: transform 0.2s ease-in-out;
   background: none;
   border: none;
@@ -115,9 +115,8 @@ img.vsco-btn {
 }
 
 img.vsco-btn:hover {
-  transform: scale(1.08) !important; /* Re-enabled high-priority interactive hover scale */
+  transform: scale(1.08) !important; 
 }
-
 
 /* === Top Menu === */
 .top-menu {
@@ -218,7 +217,6 @@ img.vsco-btn:hover {
   .year-block img {
     max-width: 380px;
   }
-
   .year-block img[alt="2023"],
   .year-block img[alt="2022"] {
     max-width: 440px;
@@ -283,20 +281,15 @@ img.vsco-btn:hover {
     margin-top: 10px;
   }
   
-  /* FIXED RESPONSIVE CONTAINER BOX AND OVERLAPPING TRANSFORMS FOR SLIDEOUT SIZES */
   img.vsco-btn {
     position: static !important;
     margin: 10px auto 0 auto !important;
     display: block !important;
     width: 100% !important;
-    max-width: 210px !important;  /* Bumped sizing significantly up so it doesn't compress down */
+    max-width: 210px !important;  
     height: auto !important;
     transform: scale(1) !important;
     transition: transform 0.2s ease-in-out !important;
-  }
-
-  img.vsco-btn:hover {
-    transform: scale(1.08) !important; /* Forces layout scaling to deploy over mobile specificity overrides */
   }
 
   .timeline {
@@ -350,33 +343,14 @@ img.vsco-btn:hover {
   }
 }
 
-
 @media (max-width: 600px) {
-  .tab-button {
-    width: 70px;
-  }
-
-  /* ENSURES VISUAL COMPONENT REMAINS PROPORTIONAL ON EXTRA SMALL SCREENS WITH ACTIVE INTERACTIVE STATES */
-  img.vsco-btn {
-    max-width: 180px !important;  
-  }
-  
-  img.vsco-btn:hover {
-    transform: scale(1.08) !important;
-  }
-
-  .resume-btn {
-    font-size: 0.65rem;
-    padding: 8px 12px;
-  }
-
-  .top-menu img {
-    width: 50px;
-    height: 30px;
-  }
+  .tab-button { width: 70px; }
+  img.vsco-btn { max-width: 180px !important; }
+  .resume-btn { font-size: 0.65rem; padding: 8px 12px; }
+  .top-menu img { width: 50px; height: 30px; }
 }
 
-/* === Hamburger Button === */
+/* === Hamburger System === */
 .hamburger {
   display: none;
   position: fixed;
@@ -393,194 +367,172 @@ img.vsco-btn:hover {
 }
 
 @media (max-width: 992px) {
-  .sidebar-box img.card-img {
-    width: 100%;
-    height: auto;
-    display: block;
-    border-radius: 10px;
-  }
-
-  .hamburger {
-    display: block;
-    font-size: 20px;        
-    padding: 6px 10px;     
-    border-radius: 4px; 
-  }
-
+  .sidebar-box img.card-img { width: 100%; height: auto; display: block; border-radius: 10px; }
+  .hamburger { display: block; font-size: 20px; padding: 6px 10px; border-radius: 4px; }
   .sidebar {
-    position: fixed;
-    left: -300px; 
-    top: 0;
-    width: 280px;
-    height: 100vh;
-    background: url('assets/sidebarbg.webp') no-repeat center center;
-    background-size: cover;
-    padding: 20px;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-    z-index: 1500;
-    transition: left 0.3s ease;
-    overflow-y: auto;
+    position: fixed; left: -300px; top: 0; width: 280px; height: 100vh;
+    background: url('assets/sidebarbg.webp') no-repeat center center; background-size: cover;
+    padding: 20px; flex-direction: column; align-items: center; gap: 15px; z-index: 1500;
+    transition: left 0.3s ease; overflow-y: auto;
   }
-
-  .sidebar.open {
-    left: 0;
-  }
-
-  .container {
-    flex-direction: column;
-  }
-
-  .timeline, .about-layout {
-    margin-left: 0;
-    padding: 80px 20px;
-    width: 100%;
-  }
-
-  .top-menu {
-    right: 20px;
-    top: 20px;
-  }
-
-  .about-layout {
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-  }
-
-  .about-buttons {
-    flex-direction: row;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    width: 100%;
-    padding: 0;
-    margin: 0;
-    order: 1;
-  }
-
-  .tab-button {
-    width: 90px;
-  }
-  
-  /* === Overlay Behind Sidebar === */
-  .overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 100vh;
-    width: 100vw;
-    background: rgba(0, 0, 0, 0.4);
-    z-index: 1000;
-  }
-
-  .sidebar.open + .overlay {
-    display: block;
-  }
-  
+  .sidebar.open { left: 0; }
+  .container { flex-direction: column; }
+  .timeline, .about-layout { margin-left: 0; padding: 80px 20px; width: 100%; }
+  .top-menu { right: 20px; top: 20px; }
+  .about-layout { flex-direction: column; align-items: center; gap: 30px; }
+  .about-buttons { flex-direction: row; justify-content: center; flex-wrap: wrap; gap: 15px; width: 100%; padding: 0; margin: 0; order: 1; }
+  .tab-button { width: 90px; }
+  .overlay { display: none; position: fixed; top: 0; left: 0; height: 100vh; width: 100vw; background: rgba(0, 0, 0, 0.4); z-index: 1000; }
+  .sidebar.open + .overlay { display: block; }
+  .resume-btn { position: static !important; transform: none !important; margin-top: 10px; display: block; width: fit-content; align-self: center; }
+  img.vsco-btn { position: static !important; transform: scale(1) !important; margin: 15px auto 0 auto !important; display: block !important; width: 100% !important; max-width: 230px !important; height: auto !important; }
+  img.vsco-btn:hover { transform: scale(1.08) !important; }
+  .sidebar-box { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .socials { display: flex; flex-direction: row; justify-content: center; gap: 15px; margin-top: 10px; margin-right: 0; }
+  .socials img { width: 40px; height: 40px; transition: transform 0.2s ease; }
+  .sidebar-box { position: relative; max-width: 280px; margin: 10px auto; }
   .resume-btn {
-    position: static !important;  
-    transform: none !important; 
-    margin-top: 10px;              
-    display: block;
-    width: fit-content;
-    align-self: center;
+    position: absolute !important; bottom: 18px; left: 25%; transform: translateX(-50%);
+    background: rgba(50, 50, 50, 0.85); color: white; border: none; padding: 12px 20px;
+    border-radius: 6px; cursor: pointer; font-size: 0.85rem; z-index: 10;
+    transition: background-color 0.2s ease, transform 0.2s ease; display: block; width: fit-content; text-align: center;
   }
-  
-  /* MOBILE SLIDEOUT CONFIGURATION BLOCK SHIFTS */
-  img.vsco-btn {
-    position: static !important;  
-    transform: scale(1) !important; 
-    margin: 15px auto 0 auto !important;              
-    display: block !important;
-    width: 100% !important;
-    max-width: 230px !important;  /* Kept full scale integrity inside mobile slide panel */
-    height: auto !important;
-  }
-
-  img.vsco-btn:hover {
-    transform: scale(1.08) !important;
-  }
-  
-  .sidebar-box {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-  }
-  
-  .socials {
-    display: flex;
-    flex-direction: row;  
-    justify-content: center;
-    gap: 15px;             
-    margin-top: 10px;
-    margin-right: 0;
-  }
-  
-  .socials img {
-    width: 40px;           
-    height: 40px;          
-    transition: transform 0.2s ease;
-  }
-  
-  .sidebar-box {
-    position: relative; 
-    max-width: 280px;  
-    margin: 10px auto;
-  }
-
-  .resume-btn {
-    position: absolute !important; 
-    bottom: 18px;                
-    left: 25%;                   
-    transform: translateX(-50%);
-    background: rgba(50, 50, 50, 0.85);
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 0.85rem;
-    z-index: 10;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-    display: block;
-    width: fit-content;
-    text-align: center;
-  }
-
-  .resume-btn:hover {
-    background-color: black;
-    transform: translateX(-50%) scale(1.05);
-  }
+  .resume-btn:hover { background-color: black; transform: translateX(-50%) scale(1.05); }
 }
 
-/* TABLET AND LAPTOP FORMAT ADAPTATIONS */
-@media (max-width: 1024px) {
-  img.vsco-btn {
-    max-width: 220px !important;
-  }
-  img.vsco-btn:hover {
-    transform: scale(1.08) !important;
-  }
+/* === HIGH-PERFORMANCE PERSONA TRANSITION ENGINE === */
+#persona-ripple-shifter {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 2147483647 !important; 
+  pointer-events: none;
+  overflow: hidden;
+  display: block !important;
 }
 
-@media (max-width: 768px) {
-  img.vsco-btn {
-    max-width: 200px !important;
-  }
-  img.vsco-btn:hover {
-    transform: scale(1.08) !important;
-  }
+.ripple-ring {
+  position: absolute !important;
+  top: var(--click-y, 50%) !important;
+  left: var(--click-x, 50%) !important;
+  width: 500px !important;
+  height: 500px !important;
+  margin-top: -250px !important;
+  margin-left: -250px !important;
+  border-radius: 50% !important;
+  filter: url(#p5-paint-wobble) !important;
+  transform: scale(0) translateZ(0); 
+  will-change: transform;
 }
 
-@media (max-width: 400px) {
-  img.vsco-btn {
-    max-width: 160px !important;
+/* ULTRA-RAZOR DELAYS (Compresses cyan and white lines into skinny outer frames) */
+.ripple-cyan { 
+  background: #00f0ff !important; 
+  z-index: 10; 
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important; 
+}
+.ripple-black { 
+  background: #ffffff !important; 
+  z-index: 20; 
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important; 
+  transition-delay: 0.02s !important; 
+}
+.ripple-core { 
+  background: #05070a !important; 
+  z-index: 30; 
+  transition: transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) !important; 
+  transition-delay: 0.04s !important; 
+}
+
+/* POSITIONED PERFECTLY WITHIN THE UPPER BLACK CANVAS MASS */
+.ripple-text-layer {
+  position: fixed !important;
+  top: 45% !important; 
+  left: 50% !important; 
+  z-index: 99999999 !important;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.2s ease !important;
+  transition-delay: 0.35s !important;
+  will-change: transform, opacity;
+}
+
+.ripple-text-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+/* TYPEFACE BOUNDS GEOMETRY MAP */
+.ripple-alert {
+  font-family: 'Impact', 'Arial Black', -apple-system, sans-serif;
+  font-size: 4.8rem; 
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: 0px; 
+  transform: skewX(-12deg); 
+  white-space: nowrap;
+  filter: none !important;
+}
+
+/* RE-ARCHITECTED CHUNKY 3D OUTLINE ENGINE (Cyan on White shadow face) */
+.text-shadow-layer {
+  color: #ffffff !important; /* Pure solid white shadow block base fill */
+  
+  /* Airtight 8-directional layout text border framework prevents glyph shrinkage */
+  text-shadow: 
+    -2px -2px 0 #05070a,  2px -2px 0 #05070a, -2px  2px 0 #05070a,  2px  2px 0 #05070a,
+    -2px  0px 0 #05070a,  2px  0px 0 #05070a,  0px -2px 0 #05070a,  0px  2px 0 #05070a !important;
+  
+  position: absolute !important;
+  top: 8px !important;  
+  left: 8px !important; 
+  z-index: 1 !important;
+}
+
+.text-front-layer {
+  color: #00f0ff !important; /* Pure solid cyan face layer text */
+  
+  /* Tight hairline frame splits cyan element cleanly off the background layers */
+  text-shadow: 
+    -1px -1px 0 #05070a,  1px -1px 0 #05070a, -1px  1px 0 #05070a,  1px  1px 0 #05070a !important;
+  
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* === EXECUTE TRANSITION SWEEP (STYLIZED ASYMMETRICAL CROPPING) === */
+#persona-ripple-shifter.active .ripple-cyan { transform: scale(4.8) translateZ(0) !important; }
+#persona-ripple-shifter.active .ripple-black { transform: scale(4.4) translateZ(0) !important; }
+#persona-ripple-shifter.active .ripple-core { transform: scale(4.1) translateZ(0) !important; }
+
+#persona-ripple-shifter.active .ripple-text-layer {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translate(-58%, -50%) scale(1) !important;
+}
+
+/* Mobile Constraints */
+@media (max-width: 600px) {
+  .ripple-text-layer {
+    top: 48% !important;
+    transform: translate(-50%, -50%) scale(0.8) !important;
   }
-  img.vsco-btn:hover {
-    transform: scale(1.08) !important;
+  #persona-ripple-shifter.active .ripple-text-layer {
+    transform: translate(-50%, -50%) scale(1) !important;
+  }
+  .ripple-alert {
+    font-size: 2.3rem;
+    letter-spacing: -0.5px;
+  }
+  .text-shadow-layer {
+    top: 4px !important;
+    left: 4px !important;
+    text-shadow: 
+      -1px -1px 0 #05070a,  1px -1px 0 #05070a, -1px  1px 0 #05070a,  1px  1px 0 #05070a !important;
   }
 }

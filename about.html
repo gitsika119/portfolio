@@ -1,13 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2G96KTHDVV"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-2G96KTHDVV');
 </script>
   <link rel="icon" href="assets/girl.webp" type="image/webp" />
@@ -19,7 +17,6 @@
 </head>
 <body>
 <div class="container">
-  <!--  Sidebar (25% width) -->
 <aside class="sidebar">
   <div class="sidebar-box">
     <img src="assets/current.webp" alt="intro" class="card-img" />
@@ -43,14 +40,13 @@
   </div>
 
   <div class="sidebar-box">
-    <a href="https://gitsika119.github.io/devlogs/" target="_blank">
-      <img src="assets/vscobtn.webp" alt="VSCO" class="vsco-btn" />
+    <a href="#" onclick="runPersonaTransition(event)">
+      <img src="assets/vscobtn.webp" alt="Devlogs" class="vsco-btn" />
     </a>
   </div>
 
 </aside>
 <div class="overlay" onclick="toggleSidebar()"></div>
-  <!--  Top Right Menu -->
   <nav class="top-menu">
     <button class="hamburger" onclick="toggleSidebar()">☰</button>
     <img src="assets/home.webp" alt="Home" onclick="window.location.href='index.html'" />
@@ -58,10 +54,7 @@
   </nav>
 
  <main class="about-layout">
-
-    <!-- Middle Text Container -->
     <section class="about-panel" id="about-content">
-      <!-- This content will change -->
       <div class="about-box" id="dynamic-content">
         <h1>Summary</h1><br>
         <b>
@@ -73,71 +66,92 @@
       </div>
     </section>
 
-    <!-- Right Button Stack -->
     <aside class="about-buttons">
       <img src="assets/summary.webp" alt="About" onclick="showContent('about')" class="tab-button" />
       <img src="assets/skill.webp" alt="Skills" onclick="showContent('skills')" class="tab-button" />
       <img src="assets/spco.webp" alt="Fun Stuff" onclick="showContent('links')" class="tab-button" />
     </aside>
-
   </main>
-  <script>
-    function showContent(type) {
-      const container = document.getElementById("dynamic-content");
+</div>
 
-      if (type === "about") {
-        container.innerHTML = `
-          <h1>Summary</h1><br>
-          <b>
-          <p>Hi! I am Gitika, a fourth year Computer Engineering major pursuing minors in Cyber Security and Economics. My interests are vast and varied - I like sketching (<a href="https://www.instagram.com/notbenzenerings" target="_blank">♡</a>), playing basketball (even though I'm 5'2), reading(a lot), drinking coffee(a lot), listening to music (a lot), watching anime (a fair bit) & coding (when I want to) which I'm sure will reflect on this portfolio as well.</p> <br>
-          <p>Professionally, I aspire to work in cybersecurity or software engineering. I've interned at Tripletech in Mauritius, completed the Google Cybersecurity Certificate, and participated in the Nittany AI Machine Learning Bootcamps. I've applied my skills in everything from building object classification models to front-end web apps and reinforcement learning projects - check them out on my <a href="https://www.github.com/gitsika119" target="_blank"> GitHub</a>!</p><br>
-          <p>Academically, I’ve consistently made the Dean’s List, even while taking the max course load of 18-19 credits. When I'm not pondering about my dismal marks (never, I need to start pondering), I'm either working (formerly as a Learning Assistant and Food Services Employee, and currently as a Tutor and Resident Assistant), engaged in club activities (as Director of HackPSU, Officer in ACM or member in AWC) or grabbing bank-breaking($20 max.) lunch and/or coffee Downtown.</p><br>
-          <p>I don't think I could summarize everything I am, the more I write the more there is to write; I hope that this portfolio gives you an idea of who I am - as a person and employee - and makes you want to know me better and give me an opportunity to work towards my very ambitious aspirations. :)</p><br>
-          <p>- Gitika Saini</p></b> 
-        `;
-      } else if (type === "skills") {
-        container.innerHTML = `
-          <h1>Skills</h1><br>
-          <h3>Technical</h3>
-          <ul>
-            <li><b>Programming Languages:</b> Python, C++, Java, JavaScript, HTML/CSS, SQL, Bash</li>
-            <li><b>Tools & Frameworks:</b> Git, Linux, MySQL, SIEM tools, IDS systems, Jupyter, VS Code</li>
-            <li><b>Machine Learning:</b> CNNs, RAG, Reinforcement Learning, Logistic and Linear regression, K-means</li>
-            <li><b>Cybersecurity:</b> Network diagnostics, Google Cybersecurity Professional Certificate</li>
-            <li><b>Web Development:</b> Front end development with HTML, CSS, JavaScript (Projects: <a href="https://github.com/gitsika119/ToDooze" target="_blank">ToDooze, </a><a href="https://github.com/gitsika119/Sidequesting" target="_blank">Sidequesting</a>) </li>
-          </ul><br>
-          <h3>Design</h3>
-          <ul>
-            <li><b>Tools:</b> Figma, Canva, Adobe Illustrator</li></ul><br>
-          <h3>Soft Skills</h3>
-          <ul>
-            <li>Communication & Teaching (Resident Assistant, Learning Assistant, Tutor)</li>
-            <li>Leadership (HackPSU Director, ACM Officer)</li>
-            <li>Time Management </li>
-            <li>Cross-Cultural Collaboration (Tripletech Internship, GELE, Global Boarders LLC)</li>
-          </ul>
-        `;
-      } else if (type === "links") {
-        container.innerHTML = `
-          <iframe style="border-radius:0px" src="https://open.spotify.com/embed/playlist/4LVuqrI9pCJlFhs9HZsk9Y?utm_source=generator&theme=0" width="100%" height="460" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-      }
+<div id="persona-ripple-shifter">
+  <div class="ripple-ring ripple-cyan"></div>
+  <div class="ripple-ring ripple-black"></div>
+  <div class="ripple-ring ripple-core"></div>
+  
+  <div class="ripple-text-layer">
+    <div class="ripple-text-wrapper">
+      <div class="ripple-alert text-shadow-layer">OPENING LOGS...</div>
+      <div class="ripple-alert text-front-layer">OPENING LOGS...</div>
+    </div>
+  </div>
+</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
+  <defs>
+    <filter id="p5-paint-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
+<script>
+  function showContent(type) {
+    const container = document.getElementById("dynamic-content");
+
+    if (type === "about") {
+      container.innerHTML = `
+        <h1>Summary</h1><br>
+        <b>
+        <p>Hi! I am Gitika, a fourth year Computer Engineering major pursuing minors in Cyber Security and Economics. My interests are vast and varied - I like sketching (<a href="https://www.instagram.com/notbenzenerings" target="_blank">♡</a>), playing basketball (even though I'm 5'2), reading(a lot), drinking coffee(a lot), listening to music (a lot), watching anime (a fair bit) & coding (when I want to) which I'm sure will reflect on this portfolio as well.</p> <br>
+        <p>Professionally, I aspire to work in cybersecurity or software engineering. I've interned at Tripletech in Mauritius, completed the Google Cybersecurity Certificate, and participated in the Nittany AI Machine Learning Bootcamps. I've applied my skills in everything from building object classification models to front-end web apps and reinforcement learning projects - check them out on my <a href="https://www.github.com/gitsika119" target="_blank"> GitHub</a>!</p><br>
+        <p>Academically, I’ve consistently made the Dean’s List, even while taking the max course load of 18-19 credits. When I'm not pondering about my dismal marks (never, I need to start pondering), I'm either working (formerly as a Learning Assistant and Food Services Employee, and currently as a Tutor and Resident Assistant), engaged in club activities (as Director of HackPSU, Officer in ACM or member in AWC) or grabbing bank-breaking($20 max.) lunch and/or coffee Downtown.</p><br>
+        <p>I don't think I could summarize everything I am, the more I write the more there is to write; I hope that this portfolio gives you an idea of who I am - as a person and employee - and makes you want to know me better and give me an opportunity to work towards my very ambitious aspirations. :)</p><br>
+        <p>- Gitika Saini</p></b> 
+      `;
+    } else if (type === "skills") {
+      container.innerHTML = `
+        <h1>Skills</h1><br>
+        <h3>Technical</h3>
+        <ul>
+          <li><b>Programming Languages:</b> Python, C++, Java, JavaScript, HTML/CSS, SQL, Bash</li>
+          <li><b>Tools & Frameworks:</b> Git, Linux, MySQL, SIEM tools, IDS systems, Jupyter, VS Code</li>
+          <li><b>Machine Learning:</b> CNNs, RAG, Reinforcement Learning, Logistic and Linear regression, K-means</li>
+          <li><b>Cybersecurity:</b> Network diagnostics, Google Cybersecurity Professional Certificate</li>
+          <li><b>Web Development:</b> Front end development with HTML, CSS, JavaScript (Projects: <a href="https://github.com/gitsika119/ToDooze" target="_blank">ToDooze, </a><a href="https://github.com/gitsika119/Sidequesting" target="_blank">Sidequesting</a>) </li>
+        </ul><br>
+        <h3>Design</h3>
+        <ul>
+          <li><b>Tools:</b> Figma, Canva, Adobe Illustrator</li></ul><br>
+        <h3>Soft Skills</h3>
+        <ul>
+          <li>Communication & Teaching (Resident Assistant, Learning Assistant, Tutor)</li>
+          <li>Leadership (HackPSU Director, ACM Officer)</li>
+          <li>Time Management </li>
+          <li>Cross-Cultural Collaboration (Tripletech Internship, GELE, Global Boarders LLC)</li>
+        </ul>
+      `;
+    } else if (type === "links") {
+      container.innerHTML = `
+        <iframe style="border-radius:0px" src="https://open.spotify.com/embed/playlist/4LVuqrI9pCJlFhs9HZsk9Y?utm_source=generator&theme=0" width="100%" height="460" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
     }
-      function toggleSidebar() {
+  }
+
+  function toggleSidebar() {
     const sidebar = document.querySelector(".sidebar");
     const overlay = document.querySelector(".overlay");
-
     const isOpen = sidebar.classList.toggle("open");
     overlay.style.display = isOpen ? "block" : "none";
   }
 
-  // Close sidebar when clicking outside of it
   document.addEventListener("click", (e) => {
     const sidebar = document.querySelector(".sidebar");
     const overlay = document.querySelector(".overlay");
 
     if (
       sidebar.classList.contains("open") &&
-      !sidebar.contains(e.target) && // click happened outside sidebar
+      !sidebar.contains(e.target) && 
       !e.target.classList.contains("hamburger") 
     ) {
       sidebar.classList.remove("open");
@@ -156,7 +170,25 @@
     }
   });
 
-  </script>
-</div>
+  function runPersonaTransition(event) {
+  event.preventDefault(); 
+  
+  const shifter = document.getElementById('persona-ripple-shifter');
+  
+  // Dynamic coordinate math
+  const clickX = event.clientX + "px";
+  const clickY = event.clientY + "px";
+  
+  shifter.style.setProperty('--click-x', clickX);
+  shifter.style.setProperty('--click-y', clickY);
+  
+  // Triggers the CSS scale expansion
+  shifter.classList.add('active');
+  
+  setTimeout(() => {
+    window.location.href = "https://gitsika119.github.io/devlogs/";
+  }, 950); 
+}
+</script>
 </body>
 </html>

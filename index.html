@@ -16,7 +16,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Gitika Saini",
+    "@name": "Gitika Saini",
     "url": "https://gitsika119.github.io/portfolio/",
     "jobTitle": "Computer Engineering Student",
     "affiliation": {
@@ -62,8 +62,8 @@
     </div>
 
     <div class="sidebar-box">
-      <a href="https://gitsika119.github.io/devlogs/" target="_blank">
-        <img src="assets/vscobtn.webp" alt="VSCO" class="vsco-btn" />
+      <a href="#" onclick="runPersonaTransition(event)">
+        <img src="assets/vscobtn.webp" alt="Devlogs" class="vsco-btn" />
       </a>
     </div>
   </aside>
@@ -102,7 +102,31 @@
     <section class="year-block left"><img src="assets/2010.webp" alt="2010 Retrospective" loading="lazy" style="transform: rotate(-5deg);" /></section>
 
   </main>
-</div> <script>
+</div> 
+
+<div id="persona-ripple-shifter">
+  <div class="ripple-ring ripple-cyan"></div>
+  <div class="ripple-ring ripple-black"></div>
+  <div class="ripple-ring ripple-core"></div>
+  
+  <div class="ripple-text-layer">
+    <div class="ripple-text-wrapper">
+      <div class="ripple-alert text-shadow-layer">OPENING LOGS...</div>
+      <div class="ripple-alert text-front-layer">OPENING LOGS...</div>
+    </div>
+  </div>
+</div>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; overflow: hidden;" aria-hidden="true">
+  <defs>
+    <filter id="p5-paint-wobble">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="35" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </defs>
+</svg>
+
+<script>
   function toggleSidebar() {
     const sidebar = document.querySelector(".sidebar");
     const overlay = document.querySelector(".overlay");
@@ -110,7 +134,6 @@
     overlay.style.display = isOpen ? "block" : "none";
   }
 
-  // Close sidebar when clicking outside of it
   document.addEventListener("click", (e) => {
     const sidebar = document.querySelector(".sidebar");
     const overlay = document.querySelector(".overlay");
@@ -125,7 +148,6 @@
     }
   });
 
-  // Close with Escape key
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
       const sidebar = document.querySelector(".sidebar");
@@ -136,6 +158,26 @@
       }
     }
   });
+
+  function runPersonaTransition(event) {
+  event.preventDefault(); 
+  
+  const shifter = document.getElementById('persona-ripple-shifter');
+  
+  // Dynamic coordinate math
+  const clickX = event.clientX + "px";
+  const clickY = event.clientY + "px";
+  
+  shifter.style.setProperty('--click-x', clickX);
+  shifter.style.setProperty('--click-y', clickY);
+  
+  // Triggers the CSS scale expansion
+  shifter.classList.add('active');
+  
+  setTimeout(() => {
+    window.location.href = "https://gitsika119.github.io/devlogs/";
+  }, 950); 
+}
 </script>
 </body>
 </html>
